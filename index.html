@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The APRS Acquisition Engine — lead generation and funnel strategy for The Med Spa at APRS, by Avanti Collective.">
+<title>APRS Acquisition Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #F5F0E8;
+    --beige-dark: #EDE6D5;
+    --beige-mid: #E8DFC9;
+    --cream: #FAF7F2;
+    --black: #1A1A1A;
+    --black-soft: #2C2C2C;
+    --charcoal: #3D3D3D;
+    --warm-gray: #6B6259;
+    --sage: #8B9E89;
+    --sage-light: #A8BBA6;
+    --sage-dark: #6B7D6A;
+    --gold: #C9A96E;
+    --gold-light: #DEC08A;
+    --glass-bg: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.65);
+    --glass-shadow: 0 8px 32px rgba(26,26,26,0.08);
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--beige);
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,169,110,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    line-height: 1;
+  }
+  .nav-logo span { color: var(--sage-dark); font-style: italic; font-weight: 500; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    padding: 4px;
+    backdrop-filter: blur(8px);
+  }
+
+  .tab-btn {
+    padding: 0.5rem 1.35rem;
+    border: none;
+    border-radius: 40px;
+    background: transparent;
+    color: var(--warm-gray);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--black);
+    color: var(--beige);
+    box-shadow: 0 2px 12px rgba(26,26,26,0.2);
+  }
+
+  .nav-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    font-weight: 500;
+  }
+  .nav-badge strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── TAB PANELS ── */
+  .panel { display: none; padding-top: 68px; animation: fadeIn 0.4s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,158,137,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 80% 80%, rgba(201,169,110,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; opacity: 0.4; }
+  .hero-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(139,158,137,0.3), transparent); top: -100px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(201,169,110,0.2), transparent); bottom: 0; left: -80px; }
+
+  .hero-content { position: relative; z-index: 1; max-width: 880px; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 1.75rem;
+    padding: 0.45rem 1.2rem;
+    background: rgba(139,158,137,0.12);
+    border: 1px solid rgba(139,158,137,0.3);
+    border-radius: 40px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--black);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .hero-title em { font-style: italic; color: var(--sage-dark); }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+  .stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.25rem 1.75rem;
+    text-align: center;
+    box-shadow: var(--glass-shadow);
+    min-width: 140px;
+  }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 500; color: var(--black); line-height: 1; }
+  .stat-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.3rem; }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--black);
+    color: var(--beige);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .hero-cta:hover { background: var(--charcoal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,26,26,0.2); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 5rem 2rem; max-width: 1160px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sage-dark); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; line-height: 1.2; margin-bottom: 1rem;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+  .section-lead { font-size: 1rem; color: var(--warm-gray); line-height: 1.8; max-width: 660px; margin-bottom: 3rem; font-weight: 300; }
+
+  /* ── PHASE / STRATEGY ── */
+  .phase-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+  .phase-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem 2.25rem;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to bottom, var(--sage), var(--sage-light));
+  }
+  .phase-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(26,26,26,0.1); }
+  .phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--sage);
+    line-height: 1; min-width: 90px;
+  }
+  .phase-num small {
+    display: block; font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--warm-gray); margin-top: 0.35rem;
+  }
+  .phase-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.25; }
+  .phase-body p { font-size: 0.9rem; color: var(--charcoal); line-height: 1.75; font-weight: 300; }
+  .phase-tool {
+    display: inline-block; margin-top: 0.85rem;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.3); padding: 0.28rem 0.8rem; border-radius: 20px;
+  }
+
+  /* ── ICP TREES ── */
+  .tree-wrap { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 2.5rem; }
+  .tree-row {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+    align-items: stretch;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    position: relative;
+  }
+  .tree-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .tree-1::before { background: linear-gradient(to right, var(--sage), var(--sage-light)); }
+  .tree-2::before { background: linear-gradient(to right, var(--gold), var(--gold-light)); }
+  .tree-3::before { background: linear-gradient(to right, #C4A882, #DDD0B8); }
+  .tree-4::before { background: linear-gradient(to right, var(--sage-dark), var(--sage)); }
+
+  .tree-trunk {
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px dashed rgba(107,125,106,0.3);
+    background: rgba(255,255,255,0.25);
+  }
+  .tree-trunk-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+  .tree-emoji {
+    width: 46px; height: 46px; min-width: 46px;
+    background: rgba(139,158,137,0.16); border-radius: 13px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+  }
+  .tree-rank { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm-gray); }
+  .tree-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; line-height: 1.15; }
+  .tree-pain-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 0.3rem; }
+  .tree-pain { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.6; font-weight: 300; }
+
+  .tree-branches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.75rem;
+    position: relative;
+  }
+  .tree-branch {
+    background: rgba(255,255,255,0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.25rem 1.1rem;
+    position: relative;
+    transition: var(--transition);
+  }
+  .tree-branch:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(26,26,26,0.08); }
+  .tree-branch::before {
+    content: '';
+    position: absolute;
+    left: -1.05rem; top: 50%;
+    width: 1rem; height: 2px;
+    background: rgba(139,158,137,0.5);
+  }
+  .tree-branch:first-child::after {
+    content: '';
+    position: absolute;
+    left: -1.05rem; top: 50%;
+    width: 2px; height: calc(200% + 2rem);
+    background: rgba(139,158,137,0.35);
+    transform: translateY(-50%);
+    z-index: -1;
+  }
+  .tree-hook-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--sage);
+    line-height: 1; margin-bottom: 0.4rem;
+  }
+  .tree-hook-kind { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .tree-hook-line { font-family: 'Cormorant Garamond', serif; font-size: 1.02rem; font-weight: 500; line-height: 1.3; margin-bottom: 0.4rem; font-style: italic; color: var(--charcoal); }
+  .tree-hook-note { font-size: 0.76rem; color: var(--warm-gray); line-height: 1.55; font-weight: 300; }
+
+  /* ── CLINICAL EDGE (dark) ── */
+  .comp-section { background: var(--black); color: var(--beige); padding: 5.5rem 2rem; }
+  .comp-inner { max-width: 1160px; margin: 0 auto; }
+  .comp-inner .section-label { color: var(--sage-light); }
+  .comp-inner .section-title { color: var(--beige); }
+  .comp-inner .section-title em { color: var(--gold-light); }
+  .comp-inner .section-lead { color: rgba(245,240,232,0.65); }
+
+  .advantage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .advantage-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2rem;
+    transition: var(--transition);
+  }
+  .advantage-item:hover { background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+  .advantage-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .advantage-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500; margin-bottom: 0.6rem; color: var(--gold-light); line-height: 1.2;
+  }
+  .advantage-desc { font-size: 0.9rem; color: rgba(245,240,232,0.72); line-height: 1.75; font-weight: 300; }
+
+  /* ── COMPARISON MATRIX ── */
+  .matrix-heading { margin-top: 4rem; }
+  .matrix-heading .section-label { color: var(--sage-light); }
+  .matrix-heading h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; color: var(--beige); line-height: 1.2; margin-bottom: 0.75rem; }
+  .matrix-heading h3 em { font-style: italic; color: var(--gold-light); }
+  .matrix-heading p { font-size: 0.92rem; color: rgba(245,240,232,0.6); line-height: 1.7; font-weight: 300; max-width: 640px; }
+
+  .matrix-scroll { overflow-x: auto; margin-top: 2rem; border-radius: 18px; }
+  .matrix-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.85rem; min-width: 720px; }
+  .matrix-table th, .matrix-table td { padding: 1rem 1.1rem; text-align: left; vertical-align: middle; line-height: 1.5; }
+  .matrix-table thead th {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(245,240,232,0.55); border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .matrix-table thead th.col-aprs {
+    color: var(--black); background: var(--gold-light);
+    border-radius: 12px 12px 0 0; text-transform: none; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; letter-spacing: 0;
+  }
+  .matrix-table tbody td { border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(245,240,232,0.82); }
+  .matrix-table tbody td.row-label { font-weight: 600; color: var(--beige); }
+  .matrix-table td.col-aprs {
+    background: rgba(201,169,110,0.14);
+    color: var(--beige); font-weight: 500;
+    border-left: 1px solid rgba(201,169,110,0.3);
+    border-right: 1px solid rgba(201,169,110,0.3);
+  }
+  .matrix-table tbody tr:last-child td.col-aprs { border-bottom: 1px solid rgba(201,169,110,0.3); border-radius: 0 0 12px 12px; }
+  .matrix-check { color: var(--sage-light); font-weight: 700; }
+  .matrix-x { color: rgba(245,240,232,0.4); }
+
+  /* ── PROTOCOL STRIP ── */
+  .protocol-strip { padding: 4rem 2rem; background: var(--cream); }
+  .protocol-inner { max-width: 1160px; margin: 0 auto; }
+  .protocol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .protocol-card {
+    background: var(--glass-bg); backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+    padding: 1.75rem; box-shadow: var(--glass-shadow); text-align: center;
+  }
+  .protocol-step { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.75rem; }
+  .protocol-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.25; }
+  .protocol-card p { font-size: 0.83rem; color: var(--warm-gray); line-height: 1.65; font-weight: 300; }
+
+  /* ── FUNNEL CARDS ── */
+  .funnel-hero {
+    padding: 5rem 2rem 2rem; text-align: center;
+    background: linear-gradient(180deg, var(--beige) 0%, var(--cream) 100%);
+    position: relative; overflow: hidden;
+  }
+  .funnel-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(139,158,137,0.1), transparent);
+    pointer-events: none;
+  }
+  .funnel-hero-content { position: relative; max-width: 760px; margin: 0 auto; }
+  .funnel-section { padding: 3rem 2rem 3rem; max-width: 1000px; margin: 0 auto; }
+
+  .funnel-cards { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem; }
+  .funnel-card {
+    background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 24px;
+    padding: 1.75rem 2.25rem; box-shadow: var(--glass-shadow);
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+    transition: var(--transition); position: relative;
+  }
+  .funnel-card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(26,26,26,0.1); }
+  .funnel-num-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; min-width: 80px; }
+  .funnel-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--sage); line-height: 1; }
+  .funnel-icon { font-size: 1.3rem; }
+  .funnel-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.3rem; line-height: 1.2; }
+  .funnel-type { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 0.6rem; }
+  .funnel-desc { font-size: 0.88rem; color: var(--charcoal); line-height: 1.7; font-weight: 300; }
+  .funnel-connector { display: flex; justify-content: center; }
+  .funnel-connector span { color: var(--gold); font-size: 1.4rem; opacity: 0.6; }
+
+  /* ── AUTOMATION FLOW ── */
+  .auto-section { background: var(--black); color: var(--beige); padding: 5rem 2rem; }
+  .auto-inner { max-width: 900px; margin: 0 auto; }
+  .auto-inner .section-label { color: var(--sage-light); justify-content: center; width: 100%; text-align: center; }
+  .auto-inner .section-title { color: var(--beige); text-align: center; }
+  .auto-inner .section-title em { color: var(--gold-light); }
+  .auto-inner .auto-sub { text-align: center; font-size: 0.95rem; color: rgba(245,240,232,0.6); line-height: 1.7; font-weight: 300; max-width: 620px; margin: 0 auto 1rem; }
+
+  .auto-flow { display: flex; flex-direction: column; align-items: center; margin-top: 3rem; }
+  .auto-node {
+    width: 100%; max-width: 440px;
+    border-radius: 16px; padding: 1.35rem 1.5rem; text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+  }
+  .auto-node .an-kind { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .auto-node .an-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; line-height: 1.25; }
+  .auto-node .an-note { font-size: 0.78rem; color: rgba(245,240,232,0.6); line-height: 1.5; font-weight: 300; margin-top: 0.35rem; }
+
+  .auto-node.trigger { background: var(--gold-light); border-color: var(--gold-light); }
+  .auto-node.trigger .an-kind { color: rgba(26,26,26,0.55); }
+  .auto-node.trigger .an-title { color: var(--black); }
+  .auto-node.trigger .an-note { color: rgba(26,26,26,0.65); }
+
+  .auto-node.human { background: rgba(139,158,137,0.2); border-color: rgba(139,158,137,0.5); }
+  .auto-node.human .an-kind { color: var(--sage-light); }
+
+  .auto-link { width: 2px; height: 34px; background: linear-gradient(to bottom, rgba(201,169,110,0.7), rgba(139,158,137,0.5)); }
+  .auto-link-label { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.4); padding: 0.5rem 0; font-weight: 600; }
+
+  .auto-fan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; }
+  .auto-parallel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.2rem 1rem; text-align: center;
+  }
+  .auto-parallel .ap-icon { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+  .auto-parallel .ap-title { font-size: 0.88rem; font-weight: 600; color: var(--beige); margin-bottom: 0.3rem; }
+  .auto-parallel .ap-note { font-size: 0.74rem; color: rgba(245,240,232,0.55); line-height: 1.5; font-weight: 300; }
+  .auto-parallel .ap-time { display: inline-block; margin-top: 0.6rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); background: rgba(201,169,110,0.14); border: 1px solid rgba(201,169,110,0.3); border-radius: 20px; padding: 0.2rem 0.6rem; }
+
+  .auto-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+  .auto-branch { border-radius: 16px; padding: 1.4rem 1.4rem; border: 1px solid rgba(255,255,255,0.12); }
+  .auto-branch.win { background: rgba(139,158,137,0.18); border-color: rgba(139,158,137,0.45); }
+  .auto-branch.nurture { background: rgba(201,169,110,0.12); border-color: rgba(201,169,110,0.35); }
+  .auto-branch .ab-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; padding: 0.22rem 0.7rem; border-radius: 20px; }
+  .auto-branch.win .ab-tag { color: var(--black); background: var(--sage-light); }
+  .auto-branch.nurture .ab-tag { color: var(--black); background: var(--gold-light); }
+  .auto-branch .ab-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; margin-bottom: 0.4rem; line-height: 1.25; color: var(--beige); }
+  .auto-branch .ab-note { font-size: 0.8rem; color: rgba(245,240,232,0.65); line-height: 1.6; font-weight: 300; }
+  .auto-loop { margin-top: 0.9rem; font-size: 0.72rem; color: var(--gold-light); font-weight: 500; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ── ECONOMICS ── */
+  .econ-section { padding: 5rem 2rem; max-width: 1160px; margin: 0 auto; }
+  .econ-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; max-width: 760px; }
+  .econ-metric {
+    background: var(--glass-bg); backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+    padding: 2rem 1.75rem; box-shadow: var(--glass-shadow); text-align: center;
+  }
+  .econ-metric-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; color: var(--black); line-height: 1; }
+  .econ-metric-num em { font-style: italic; color: var(--sage-dark); }
+  .econ-metric-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.75rem; }
+  .econ-metric-sub { font-size: 0.82rem; color: var(--warm-gray); line-height: 1.6; margin-top: 0.5rem; font-weight: 300; }
+
+  /* scenario */
+  .scenario-panel {
+    margin-top: 2.5rem; background: var(--black); color: var(--beige);
+    border-radius: 24px; padding: 3rem 2.5rem;
+  }
+  .scenario-panel .section-label { color: var(--sage-light); }
+  .scenario-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 400; color: var(--beige); line-height: 1.25; margin-bottom: 0.5rem; }
+  .scenario-title em { font-style: italic; color: var(--gold-light); }
+  .scenario-sub { font-size: 0.9rem; color: rgba(245,240,232,0.6); line-height: 1.7; font-weight: 300; margin-bottom: 2.25rem; max-width: 620px; }
+
+  .scenario-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; align-items: stretch; }
+  .scenario-step { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem 1.1rem; text-align: center; position: relative; }
+  .scenario-step.highlight { background: rgba(139,158,137,0.18); border-color: rgba(139,158,137,0.45); }
+  .scenario-step-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400; color: var(--gold-light); line-height: 1; }
+  .scenario-step.highlight .scenario-step-num { color: var(--sage-light); }
+  .scenario-step-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.55); margin-top: 0.6rem; line-height: 1.4; }
+  .scenario-step-val { font-size: 0.82rem; color: rgba(245,240,232,0.8); margin-top: 0.5rem; font-weight: 300; line-height: 1.5; }
+
+  .scenario-outcome {
+    margin-top: 1.75rem; padding: 1.75rem 2rem;
+    background: rgba(201,169,110,0.14); border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 18px; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .scenario-outcome .so-big { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 400; color: var(--gold-light); line-height: 1; }
+  .scenario-outcome .so-text { flex: 1; min-width: 260px; font-size: 0.95rem; color: rgba(245,240,232,0.85); line-height: 1.7; font-weight: 300; }
+  .scenario-outcome .so-text strong { color: var(--beige); font-weight: 600; }
+  .scenario-note { font-size: 0.82rem; color: rgba(245,240,232,0.5); font-weight: 300; margin-top: 1.25rem; line-height: 1.6; }
+
+  /* ── CLOSING ── */
+  .closing { padding: 5.5rem 2rem; text-align: center; background: var(--cream); }
+  .closing-inner { max-width: 720px; margin: 0 auto; }
+  .closing-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 1rem; }
+  .closing-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 300; margin-bottom: 1rem; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
+  .closing-title em { font-style: italic; color: var(--sage-dark); }
+  .closing-sub { font-size: 1.05rem; color: var(--warm-gray); line-height: 1.7; margin-bottom: 2.25rem; font-weight: 300; }
+  .closing-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--black); color: var(--beige); border: none;
+    padding: 1rem 2.25rem; border-radius: 40px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: var(--transition); text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--charcoal); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,26,26,0.25); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent; color: var(--charcoal);
+    border: 1px solid rgba(26,26,26,0.2);
+    padding: 1rem 2rem; border-radius: 40px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: var(--transition); text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: var(--sage-dark); color: var(--sage-dark); }
+
+  .closing-foot { margin-top: 3rem; font-size: 0.78rem; color: var(--warm-gray); font-weight: 300; }
+  .closing-foot strong { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--charcoal); }
+
+  /* ── QUOTE STRIP ── */
+  .quote-strip { background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%); padding: 4rem 2rem; text-align: center; }
+  .quote-inner { max-width: 820px; margin: 0 auto; }
+  .quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: rgba(255,255,255,0.3); line-height: 0.5; margin-bottom: 1rem; }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 300; font-style: italic; color: #fff; line-height: 1.5; margin-bottom: 1.5rem; }
+  .quote-source { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+  /* ── PRICING ── */
+  .pricing-hero { padding: 6rem 2rem 1rem; text-align: center; }
+  .pricing-hero .section-label { justify-content: center; width: 100%; }
+  .price-group { max-width: 1160px; margin: 0 auto; padding: 2.25rem 2rem 0; }
+  .price-group-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 1.25rem; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .price-card {
+    background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+    padding: 2rem 1.75rem; box-shadow: var(--glass-shadow);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    transition: var(--transition);
+  }
+  .price-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(26,26,26,0.1); }
+  .price-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .price-card.accent-gold::before { background: linear-gradient(to right, var(--gold), var(--gold-light)); }
+  .price-card.accent-sage::before { background: linear-gradient(to right, var(--sage), var(--sage-light)); }
+  .price-card.accent-dark::before { background: linear-gradient(to right, var(--charcoal), var(--black-soft)); }
+  .price-card.featured { background: rgba(139,158,137,0.12); border-color: rgba(139,158,137,0.4); }
+  .price-eyebrow { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.6rem; }
+  .price-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; line-height: 1.2; margin-bottom: 0.9rem; }
+  .price-amount { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 500; color: var(--black); line-height: 1; display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
+  .price-amount .unit { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 400; color: var(--warm-gray); }
+  .price-amount.free { color: var(--sage-dark); }
+  .price-rule { height: 1px; background: rgba(201,169,110,0.35); margin: 1.1rem 0; }
+  .price-desc { font-size: 0.86rem; color: var(--charcoal); line-height: 1.7; font-weight: 300; flex: 1; }
+  .price-tag { display: inline-block; margin-top: 1.1rem; align-self: flex-start; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 20px; line-height: 1.3; }
+  .price-tag.good { color: var(--sage-dark); background: rgba(139,158,137,0.14); border: 1px solid rgba(139,158,137,0.3); }
+  .price-tag.info { color: var(--gold); background: rgba(201,169,110,0.12); border: 1px solid rgba(201,169,110,0.3); }
+
+  /* billing model */
+  .bill-section { background: var(--black); color: var(--beige); padding: 5rem 2rem; margin-top: 3.5rem; }
+  .bill-inner { max-width: 1160px; margin: 0 auto; }
+  .bill-inner .section-label { color: var(--sage-light); }
+  .bill-inner .section-title { color: var(--beige); }
+  .bill-inner .section-title em { color: var(--gold-light); }
+  .bill-inner .section-lead { color: rgba(245,240,232,0.65); }
+  .bill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+  .bill-card { border-radius: 20px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
+  .bill-card.us { background: rgba(139,158,137,0.16); border-color: rgba(139,158,137,0.4); }
+  .bill-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .bill-card.them h4 { color: rgba(245,240,232,0.7); }
+  .bill-card.us h4 { color: var(--gold-light); }
+  .bill-card p { font-size: 0.9rem; line-height: 1.75; font-weight: 300; color: rgba(245,240,232,0.75); }
+  .bill-launch { margin-top: 1.25rem; background: rgba(201,169,110,0.14); border: 1px solid rgba(201,169,110,0.3); border-radius: 18px; padding: 2rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .bill-launch .bl-price { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; color: var(--gold-light); line-height: 1; }
+  .bill-launch .bl-text { flex: 1; min-width: 280px; }
+  .bill-launch .bl-text h5 { font-size: 0.95rem; font-weight: 600; color: var(--beige); margin-bottom: 0.4rem; }
+  .bill-launch .bl-text p { font-size: 0.86rem; color: rgba(245,240,232,0.7); line-height: 1.7; font-weight: 300; }
+
+  /* extras / pass-through / AI */
+  .extras-section { padding: 4rem 2rem; max-width: 1160px; margin: 0 auto; }
+  .extras-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; margin-top: 0; }
+  .extras-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; box-shadow: var(--glass-shadow); }
+  .extras-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .extras-card .sub { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.65; font-weight: 300; margin-bottom: 1rem; }
+  .extras-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .extras-list div { font-size: 0.85rem; color: var(--charcoal); padding-left: 1.25rem; position: relative; line-height: 1.5; font-weight: 300; }
+  .extras-list div::before { content: '·'; position: absolute; left: 0.35rem; color: var(--sage); font-weight: 700; }
+  .extras-card.ai { background: rgba(201,169,110,0.08); }
+  .extras-card.ai .badge { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); background: rgba(201,169,110,0.14); border: 1px solid rgba(201,169,110,0.3); border-radius: 20px; padding: 0.25rem 0.75rem; margin-bottom: 0.85rem; }
+
+  @media (max-width: 900px) {
+    .price-grid { grid-template-columns: 1fr; }
+    .bill-grid { grid-template-columns: 1fr; }
+    .extras-grid { grid-template-columns: 1fr; }
+  }
+
+  /* builder / configurator */
+  .builder { max-width: 1160px; margin: 0 auto; padding: 2.5rem 2rem 0; }
+  .builder-grid { display: grid; grid-template-columns: 1fr 360px; gap: 1.75rem; align-items: start; }
+  .builder-options { display: flex; flex-direction: column; gap: 1.75rem; }
+  .opt-group-head { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 0.9rem; }
+  .opt-card { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.15rem 1.4rem; box-shadow: var(--glass-shadow); cursor: pointer; transition: var(--transition); margin-bottom: 0.85rem; position: relative; }
+  .opt-card:last-of-type { margin-bottom: 0; }
+  .opt-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(26,26,26,0.1); }
+  .opt-card.selected { border-color: rgba(139,158,137,0.6); background: rgba(139,158,137,0.13); }
+  .opt-card.included { cursor: default; background: rgba(201,169,110,0.08); border-style: dashed; }
+  .opt-card.included:hover { transform: none; box-shadow: var(--glass-shadow); }
+  .opt-card input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .opt-check { width: 26px; height: 26px; border-radius: 8px; border: 2px solid rgba(107,98,89,0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; font-size: 0.85rem; transition: var(--transition); }
+  .opt-card.selected .opt-check { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
+  .opt-check.inc { border: none; color: var(--gold); font-size: 1.05rem; }
+  .opt-check.icon { border: none; color: inherit; font-size: 1.3rem; }
+  .opt-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; line-height: 1.2; display: block; }
+  .opt-note { font-size: 0.78rem; color: var(--warm-gray); font-weight: 300; margin-top: 0.2rem; line-height: 1.5; display: block; }
+  .opt-price { text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--black); white-space: nowrap; }
+  .opt-price small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.66rem; font-weight: 500; color: var(--warm-gray); letter-spacing: 0.03em; }
+  .opt-price.free { color: var(--sage-dark); }
+  .stepper { display: flex; align-items: center; gap: 0.65rem; }
+  .step-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(107,98,89,0.35); background: rgba(255,255,255,0.55); font-size: 1.05rem; color: var(--charcoal); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); line-height: 1; }
+  .step-btn:hover { background: var(--sage-dark); color: #fff; border-color: var(--sage-dark); }
+  .qty { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+  .builder-hint { margin-top: 1rem; font-size: 0.78rem; color: var(--warm-gray); font-style: italic; font-weight: 300; line-height: 1.6; }
+
+  .builder-summary { position: sticky; top: 88px; background: var(--black); color: var(--beige); border-radius: 22px; padding: 1.75rem; box-shadow: 0 16px 40px rgba(26,26,26,0.2); }
+  .summary-head { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--gold-light); margin-bottom: 1.25rem; }
+  .summary-lines { display: flex; flex-direction: column; gap: 0.6rem; }
+  .sline { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.83rem; color: rgba(245,240,232,0.8); line-height: 1.4; }
+  .sline .sl-price { font-weight: 600; color: var(--beige); white-space: nowrap; }
+  .sline.free .sl-price { color: var(--sage-light); }
+  .summary-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 1.15rem 0; }
+  .summary-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+  .summary-total-row .stl-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.55); }
+  .summary-total-row .stl-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; color: var(--beige); font-variant-numeric: tabular-nums; }
+  .summary-total-row .stl-val small { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: rgba(245,240,232,0.5); font-weight: 400; }
+  .summary-free-note { margin-top: 1rem; font-size: 0.75rem; color: var(--sage-light); line-height: 1.55; background: rgba(139,158,137,0.14); border: 1px solid rgba(139,158,137,0.3); border-radius: 12px; padding: 0.7rem 0.9rem; }
+  .btn-on-dark { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--gold-light); color: var(--black); border: none; padding: 0.9rem 1.5rem; border-radius: 40px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: var(--transition); width: 100%; margin-top: 1.25rem; }
+  .btn-on-dark:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  @media (max-width: 900px) {
+    .builder-grid { grid-template-columns: 1fr; }
+    .builder-summary { position: static; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .advantage-grid { grid-template-columns: 1fr; }
+    .protocol-grid { grid-template-columns: 1fr; }
+    .econ-metrics { grid-template-columns: 1fr; }
+    .phase-card { grid-template-columns: 1fr; gap: 0.75rem; }
+    .phase-num { display: flex; align-items: baseline; gap: 0.75rem; }
+    .phase-num small { margin-top: 0; }
+    .funnel-card { grid-template-columns: 1fr; text-align: center; }
+    .funnel-num-wrap { flex-direction: row; justify-content: center; }
+    .tree-row { grid-template-columns: 1fr; }
+    .tree-trunk { border-right: none; border-bottom: 1px dashed rgba(107,125,106,0.3); }
+    .tree-branches { grid-template-columns: 1fr; }
+    .tree-branch::before, .tree-branch:first-child::after { display: none; }
+    .scenario-flow { grid-template-columns: 1fr 1fr; }
+    .nav { padding: 0 1.25rem; flex-wrap: wrap; height: auto; gap: 0.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .nav-badge { display: none; }
+    .panel { padding-top: 118px; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 0.75rem; }
+    .stat-card { min-width: 120px; padding: 1rem; }
+    .nav-tabs { gap: 0; flex-wrap: wrap; justify-content: center; }
+    .tab-btn { padding: 0.45rem 0.85rem; font-size: 0.74rem; }
+    .section { padding: 3.5rem 1.5rem; }
+    .auto-fan { grid-template-columns: 1fr; }
+    .auto-split { grid-template-columns: 1fr; }
+    .scenario-flow { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- ── NAVIGATION ── -->
+<nav class="nav">
+  <div class="nav-logo">The Med Spa at <span>APRS</span></div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('strategy', this)">Strategy</button>
+    <button class="tab-btn" onclick="switchTab('icp', this)">Ideal Customers</button>
+    <button class="tab-btn" onclick="switchTab('edge', this)">Clinical Edge</button>
+    <button class="tab-btn" onclick="switchTab('funnel', this)">Funnel</button>
+    <button class="tab-btn" onclick="switchTab('economics', this)">Economics</button>
+    <button class="tab-btn" onclick="switchTab('pricing', this)">Pricing</button>
+  </div>
+  <div class="nav-badge">
+    <span>Prepared by</span>
+    <strong>Avanti Collective</strong>
+  </div>
+</nav>
+
+<!-- ════════ PANEL 1: STRATEGY ════════ -->
+<div id="panel-strategy" class="panel active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">✦ Lead Generation &amp; Funnel Strategy ✦</div>
+      <h1 class="hero-title">The APRS <em>Acquisition</em> Engine</h1>
+      <p class="hero-subtitle">Targeted growth for non-surgical hair restoration. A segmented, five-phase acquisition model built to fill Ellen's calendar with qualified, ready-to-close consultations while the new website is still under construction.</p>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-number">$2,700</div><div class="stat-label">Package of 3</div></div>
+        <div class="stat-card"><div class="stat-number">$1,000</div><div class="stat-label">Single Session</div></div>
+        <div class="stat-card"><div class="stat-number">5 min</div><div class="stat-label">Speed to Lead</div></div>
+        <div class="stat-card"><div class="stat-number">Quality</div><div class="stat-label">Over Volume</div></div>
+      </div>
+      <a href="#strategy-detail" class="hero-cta">See the Master Plan ↓</a>
+    </div>
+  </section>
+
+  <section class="section" id="strategy-detail">
+    <div class="section-label">The Master Plan</div>
+    <h2 class="section-title">A segmented, <em>five-phase</em> acquisition model</h2>
+    <p class="section-lead">We are moving away from broad, generic advertising and implementing a highly segmented system. The right message reaches the right pain point, leads qualify themselves before they ever reach the phone, and everyone who raises a hand routes to Ellen for the human, consultative close.</p>
+
+    <div class="phase-list">
+      <div class="phase-card">
+        <div class="phase-num">01<small>Phase</small></div>
+        <div class="phase-body">
+          <h3>Audience Segmentation</h3>
+          <p>Deploying hyper-targeted Meta ad sets built around specific psychological and physical pain points: postpartum shedding, GLP-1 thinning, perimenopausal density loss, and early male recession. Each audience hears the message written for them, not a one-size-fits-all promise.</p>
+          <span class="phase-tool">Meta Ads · Segmented Sets</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">02<small>Phase</small></div>
+        <div class="phase-body">
+          <h3>Transparent Offer Structuring</h3>
+          <p>Qualifying leads immediately by showing pricing up front, $1,000 single session or the $2,700 series of three, and highlighting Cherry and CareCredit financing to remove friction. Transparency filters out tire-kickers and pre-frames serious buyers before the call.</p>
+          <span class="phase-tool">$1K Single · $2.7K Package · Financing</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">03<small>Phase</small></div>
+        <div class="phase-body">
+          <h3>Dedicated Conversion Funnels</h3>
+          <p>Bypassing the website redesign entirely. We build isolated, high-speed landing pages that match the exact ad the prospect clicked, same headline, same image, same promise, so the message never breaks between click and conversion. Live now, not late September.</p>
+          <span class="phase-tool">Standalone Landing Pages</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">04<small>Phase</small></div>
+        <div class="phase-body">
+          <h3>CRM Integration, GoHighLevel</h3>
+          <p>Automating the "speed to lead." An automated SMS and email fire within five minutes of submission, then the lead routes directly to Ellen for the human touch and consultative close. Speed plus a real person is what turns a form fill into a booked consult.</p>
+          <span class="phase-tool">GoHighLevel · Automated SMS/Email</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">05<small>Phase</small></div>
+        <div class="phase-body">
+          <h3>Closed-Loop ROI Tracking</h3>
+          <p>Tracking every dollar of ad spend directly to the $2,700 package sold in the clinic. No guesswork, no vanity metrics, just a clean line from the ad click to revenue in the chair, so we scale what works and cut what doesn't with confidence.</p>
+          <span class="phase-tool">Ad Spend to Revenue Attribution</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-strip">
+    <div class="quote-inner">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">We don't need more leads. We need the <em>right</em> leads, qualified, pre-sold, and ready for Ellen to close.</p>
+      <div class="quote-source">The APRS Growth Thesis</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PANEL 2: ICP ════════ -->
+<div id="panel-icp" class="panel">
+  <section class="section" style="padding-top: 6rem;">
+    <div class="section-label">Precision Targeting</div>
+    <h2 class="section-title">Who we are speaking to, and <em>how</em></h2>
+    <p class="section-lead">Four distinct avatars, each arriving at hair restoration through a different door. For every one, three angles of attack: the messaging hooks that stop the scroll, disarm the doubt, and pull them toward the consult.</p>
+
+    <div class="tree-wrap">
+
+      <!-- Avatar 1 -->
+      <div class="tree-row tree-1">
+        <div class="tree-trunk">
+          <div class="tree-trunk-head">
+            <div class="tree-emoji">🤱</div>
+            <div><div class="tree-rank">Profile 01</div><div class="tree-name">The Postpartum Mother</div></div>
+          </div>
+          <div class="tree-pain-label">The Pain</div>
+          <p class="tree-pain">Sudden, terrifying shedding after childbirth. It arrives in fistfuls in the shower and shakes her confidence at the most demanding time of her life.</p>
+        </div>
+        <div class="tree-branches">
+          <div class="tree-branch">
+            <div class="tree-hook-num">01</div>
+            <div class="tree-hook-kind">Reassurance Hook</div>
+            <div class="tree-hook-line">"Postpartum shedding is normal. Watching it not grow back isn't."</div>
+            <p class="tree-hook-note">Validates her fear, then creates urgency to act now while follicles are still recoverable.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">02</div>
+            <div class="tree-hook-kind">Authority Hook</div>
+            <div class="tree-hook-line">"A plastic surgeon's answer to new-mom hair loss."</div>
+            <p class="tree-hook-note">Positions APRS as medical-grade, not another drugstore serum, with Dr. Ghazi's oversight front and center.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">03</div>
+            <div class="tree-hook-kind">Identity Hook</div>
+            <div class="tree-hook-line">"You gave everything to the baby. Take one thing back for you."</div>
+            <p class="tree-hook-note">Frames the treatment as permission for self-care, a rare hour that is hers alone.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar 2 -->
+      <div class="tree-row tree-2">
+        <div class="tree-trunk">
+          <div class="tree-trunk-head">
+            <div class="tree-emoji">⚖️</div>
+            <div><div class="tree-rank">Profile 02</div><div class="tree-name">The GLP-1 Patient</div></div>
+          </div>
+          <div class="tree-pain-label">The Pain</div>
+          <p class="tree-pain">Rapid weight loss on Ozempic or Wegovy triggered nutritional stress and visible thinning, an unexpected side effect that undercuts the win they worked hard for.</p>
+        </div>
+        <div class="tree-branches">
+          <div class="tree-branch">
+            <div class="tree-hook-num">01</div>
+            <div class="tree-hook-kind">Problem-Aware Hook</div>
+            <div class="tree-hook-line">"Losing the weight shouldn't mean losing your hair."</div>
+            <p class="tree-hook-note">Names the exact side effect they're Googling and offers a solution built for it.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">02</div>
+            <div class="tree-hook-kind">Inside-Out Hook</div>
+            <div class="tree-hook-line">"Rebuild your hair the same way you rebuilt your body."</div>
+            <p class="tree-hook-note">Bundles Nutrafol plus the in-clinic protocol as a complete, whole-body system.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">03</div>
+            <div class="tree-hook-kind">Momentum Hook</div>
+            <div class="tree-hook-line">"You're already transforming. Don't stop at the neck."</div>
+            <p class="tree-hook-note">Leverages the discipline and self-investment mindset they're already in.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar 3 -->
+      <div class="tree-row tree-3">
+        <div class="tree-trunk">
+          <div class="tree-trunk-head">
+            <div class="tree-emoji">🌸</div>
+            <div><div class="tree-rank">Profile 03</div><div class="tree-name">Perimenopausal Women</div></div>
+          </div>
+          <div class="tree-pain-label">The Pain</div>
+          <p class="tree-pain">Hormonal shifts cause diffuse thinning and a widening part. The mirror keeps showing more scalp, and it feels like aging she didn't consent to.</p>
+        </div>
+        <div class="tree-branches">
+          <div class="tree-branch">
+            <div class="tree-hook-num">01</div>
+            <div class="tree-hook-kind">Mirror Hook</div>
+            <div class="tree-hook-line">"When did your part get this wide?"</div>
+            <p class="tree-hook-note">A specific, visual callout of the exact thing she notices every morning.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">02</div>
+            <div class="tree-hook-kind">Convenience Hook</div>
+            <div class="tree-hook-line">"Fuller hair without the daily mess of minoxidil."</div>
+            <p class="tree-hook-note">Sells freedom from sticky topicals: a clinical visit on her schedule instead.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">03</div>
+            <div class="tree-hook-kind">Reclaim Hook</div>
+            <div class="tree-hook-line">"Get back the volume perimenopause took."</div>
+            <p class="tree-hook-note">Reframes the treatment as taking back control of a change forced on her.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar 4 -->
+      <div class="tree-row tree-4">
+        <div class="tree-trunk">
+          <div class="tree-trunk-head">
+            <div class="tree-emoji">💈</div>
+            <div><div class="tree-rank">Profile 04</div><div class="tree-name">The Preventative Male</div></div>
+          </div>
+          <div class="tree-pain-label">The Pain</div>
+          <p class="tree-pain">An early-to-moderate receding hairline he watches creep back. Aware enough to act, but terrified of surgery, shaving his head, and weeks of visible downtime.</p>
+        </div>
+        <div class="tree-branches">
+          <div class="tree-branch">
+            <div class="tree-hook-num">01</div>
+            <div class="tree-hook-kind">Anti-Surgery Hook</div>
+            <div class="tree-hook-line">"The next best thing to a transplant. No scalpel, no downtime."</div>
+            <p class="tree-hook-note">Speaks directly to his fear of surgery and positions this as the smart middle path.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">02</div>
+            <div class="tree-hook-kind">Timing Hook</div>
+            <div class="tree-hook-line">"The best time to save your hairline is before it's gone."</div>
+            <p class="tree-hook-note">Creates urgency around the preventative window while follicles are still viable.</p>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-hook-num">03</div>
+            <div class="tree-hook-kind">Discretion Hook</div>
+            <div class="tree-hook-line">"Walk in on your lunch break. Walk out looking normal."</div>
+            <p class="tree-hook-note">Sells the zero-downtime, no-one-has-to-know discretion he quietly wants.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ════════ PANEL 3: CLINICAL EDGE ════════ -->
+<div id="panel-edge" class="panel">
+  <section class="comp-section">
+    <div class="comp-inner">
+      <div class="section-label">Why We Win</div>
+      <h2 class="section-title">The universal case: <em>why this service</em></h2>
+      <p class="section-lead">These four points apply to every avatar. They are the reasons anyone, regardless of why they're thinning, should choose this protocol. This is the ammunition for the ads and for Ellen on the phone.</p>
+
+      <div class="advantage-grid">
+        <div class="advantage-item">
+          <span class="advantage-icon">🩸</span>
+          <div class="advantage-title">No Blood Draw</div>
+          <p class="advantage-desc">Eradicates the fear of venipuncture, and the biological inconsistency of autologous PRP, where a stressed, dehydrated, or older patient yields weak plasma and a disappointing result. No needle in the arm, no gamble on the day.</p>
+        </div>
+        <div class="advantage-item">
+          <span class="advantage-icon">🧬</span>
+          <div class="advantage-title">Pharmaceutical Precision</div>
+          <p class="advantage-desc">Ariessence Pure PDGF+ delivers a guaranteed, supraphysiologic dose of recombinant growth factors every single time. Lab-engineered, not harvested, so every vial, every patient, every session is identical and predictable.</p>
+        </div>
+        <div class="advantage-item">
+          <span class="advantage-icon">🤖</span>
+          <div class="advantage-title">AI-Driven Delivery</div>
+          <p class="advantage-desc">The MPGun eliminates the pain and uneven distribution of manual syringe mesotherapy. AI-controlled depth and dosing place the serum exactly at the follicle: comfortable, uniform, and impossible to replicate by hand.</p>
+        </div>
+        <div class="advantage-item">
+          <span class="advantage-icon">✨</span>
+          <div class="advantage-title">Zero Downtime</div>
+          <p class="advantage-desc">Hyaluronic acid plus Celluma red light therapy quench inflammation on the spot. Patients walk out looking normal: no redness to hide, no isolation, no time off. The frictionless "yes" for a busy, image-conscious clientele.</p>
+        </div>
+      </div>
+
+      <div class="matrix-heading">
+        <div class="section-label">Head to Head</div>
+        <h3>Their other options, and <em>why this wins</em></h3>
+        <p>A prospect weighing hair restoration is really choosing between four paths. Here is how the APRS protocol stacks up against each one they'll consider.</p>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="col-aprs">APRS Protocol</th>
+                <th>Traditional PRP</th>
+                <th>Surgical Transplant</th>
+                <th>Topicals &amp; Oral Rx</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">Growth factor source</td>
+                <td class="col-aprs">Recombinant PDGF+, lab-pure</td>
+                <td>Patient's own blood, variable</td>
+                <td>Relocated follicles</td>
+                <td>No growth factors</td>
+              </tr>
+              <tr>
+                <td class="row-label">Consistency of dose</td>
+                <td class="col-aprs"><span class="matrix-check">✓</span> Identical every session</td>
+                <td>Depends on the day</td>
+                <td>Depends on the surgeon</td>
+                <td>Depends on compliance</td>
+              </tr>
+              <tr>
+                <td class="row-label">Needles &amp; blood draw</td>
+                <td class="col-aprs"><span class="matrix-check">✓</span> No blood draw</td>
+                <td>Blood draw required</td>
+                <td>Surgical, invasive</td>
+                <td><span class="matrix-check">✓</span> None</td>
+              </tr>
+              <tr>
+                <td class="row-label">Downtime</td>
+                <td class="col-aprs"><span class="matrix-check">✓</span> Zero, walk out normal</td>
+                <td>Redness, bruising</td>
+                <td>Weeks, shaved scalp</td>
+                <td><span class="matrix-check">✓</span> None</td>
+              </tr>
+              <tr>
+                <td class="row-label">Comfort</td>
+                <td class="col-aprs"><span class="matrix-check">✓</span> AI-controlled, near painless</td>
+                <td>Manual injections</td>
+                <td>Anesthesia, recovery</td>
+                <td>Scalp irritation common</td>
+              </tr>
+              <tr>
+                <td class="row-label">Ongoing commitment</td>
+                <td class="col-aprs">Series, then maintenance</td>
+                <td>Repeat sessions</td>
+                <td>One-time, permanent</td>
+                <td>Daily, forever, or it reverses</td>
+              </tr>
+              <tr>
+                <td class="row-label">Best for</td>
+                <td class="col-aprs">Early to moderate thinning</td>
+                <td>Same, but less predictable</td>
+                <td>Advanced, established loss</td>
+                <td>Very early or as add-on</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="protocol-strip">
+    <div class="protocol-inner" style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">The Tri-Modality Protocol</div>
+      <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.4rem);">Three mechanisms, <em>one visit</em></h2>
+      <div class="protocol-grid">
+        <div class="protocol-card">
+          <div class="protocol-step">Step 01 · Deliver</div>
+          <h4>MPGun Mesotherapy</h4>
+          <p>AI-driven, precise scalp micro-punctures open the channel and trigger the body's own healing cascade.</p>
+        </div>
+        <div class="protocol-card">
+          <div class="protocol-step">Step 02 · Signal</div>
+          <h4>Ariessence Pure PDGF+</h4>
+          <p>Recombinant growth factors, purer and more consistent and far more potent than traditional PRP.</p>
+        </div>
+        <div class="protocol-card">
+          <div class="protocol-step">Step 03 · Fuel</div>
+          <h4>Celluma Red Light</h4>
+          <p>FDA-backed photobiomodulation fuels cellular energy and calms inflammation for zero downtime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PANEL 4: FUNNEL ════════ -->
+<div id="panel-funnel" class="panel">
+  <section class="funnel-hero">
+    <div class="funnel-hero-content">
+      <div class="section-label" style="justify-content:center;">The Funnel Architecture</div>
+      <h2 class="section-title">The journey: <em>from click to consult</em></h2>
+      <p class="section-lead" style="margin:0 auto;">A single, unbroken path, engineered so a stranger scrolling Instagram becomes a booked, pre-vetted consultation on Ellen's calendar, with an automated safety net for everyone who isn't ready yet.</p>
+    </div>
+  </section>
+
+  <section class="funnel-section">
+    <div class="funnel-cards">
+      <div class="funnel-card">
+        <div class="funnel-num-wrap"><div class="funnel-num">1</div><div class="funnel-icon">🎯</div></div>
+        <div class="funnel-body">
+          <h3>The Targeted Ad</h3>
+          <div class="funnel-type">Meta · Segmented</div>
+          <p class="funnel-desc">The prospect sees an ad written for their exact situation, for example "Postpartum hair loss?", that stops the scroll because it names what they're feeling.</p>
+        </div>
+      </div>
+      <div class="funnel-connector"><span>↓</span></div>
+
+      <div class="funnel-card">
+        <div class="funnel-num-wrap"><div class="funnel-num">2</div><div class="funnel-icon">📄</div></div>
+        <div class="funnel-body">
+          <h3>The Matching Landing Page</h3>
+          <div class="funnel-type">Standalone Funnel</div>
+          <p class="funnel-desc">Clicks through to a customized page that mirrors the ad, educates on the 30-day timeline, shows the $300 package savings, and introduces Dr. Ghazi's medical oversight for instant credibility.</p>
+        </div>
+      </div>
+      <div class="funnel-connector"><span>↓</span></div>
+
+      <div class="funnel-card">
+        <div class="funnel-num-wrap"><div class="funnel-num">3</div><div class="funnel-icon">✍️</div></div>
+        <div class="funnel-body">
+          <h3>The Submission</h3>
+          <div class="funnel-type">Lead Capture</div>
+          <p class="funnel-desc">The prospect submits their information, name, email, and phone, a low-friction form that captures intent at the peak of interest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL AUTOMATION FLOW -->
+  <section class="auto-section">
+    <div class="auto-inner">
+      <div class="section-label">Behind the Scenes</div>
+      <h2 class="section-title">The instant automation, <em>visualized</em></h2>
+      <p class="auto-sub">The moment that form is submitted, GoHighLevel goes to work. Here is exactly what fires, and how every lead lands on Ellen's calendar or in a nurture loop that brings them back.</p>
+
+      <div class="auto-flow">
+        <div class="auto-node trigger">
+          <div class="an-kind">The Trigger</div>
+          <div class="an-title">✍️ Lead Submits the Form</div>
+          <div class="an-note">Name · Email · Phone captured</div>
+        </div>
+
+        <div class="auto-link"></div>
+        <div class="auto-link-label">Three things fire at once</div>
+        <div class="auto-link"></div>
+
+        <div class="auto-fan">
+          <div class="auto-parallel">
+            <span class="ap-icon">💬</span>
+            <div class="ap-title">Automated SMS</div>
+            <div class="ap-note">A warm, personal text confirming we got their request and someone is calling.</div>
+            <span class="ap-time">Under 5 min</span>
+          </div>
+          <div class="auto-parallel">
+            <span class="ap-icon">📧</span>
+            <div class="ap-title">Automated Email</div>
+            <div class="ap-note">The 30-day timeline, before-and-afters, and Dr. Ghazi's credentials land in their inbox.</div>
+            <span class="ap-time">Instant</span>
+          </div>
+          <div class="auto-parallel">
+            <span class="ap-icon">🔔</span>
+            <div class="ap-title">Internal Ping to Ellen</div>
+            <div class="ap-note">Ellen gets the lead's details pushed to her the second they submit.</div>
+            <span class="ap-time">Instant</span>
+          </div>
+        </div>
+
+        <div class="auto-link"></div>
+
+        <div class="auto-node human">
+          <div class="an-kind">The Human Touch</div>
+          <div class="an-title">📞 Ellen Calls the Lead</div>
+          <div class="an-note">Vets for contraindications, answers questions, and asks for the booking.</div>
+        </div>
+
+        <div class="auto-link"></div>
+        <div class="auto-link-label">The call goes one of two ways</div>
+        <div class="auto-link"></div>
+
+        <div class="auto-split">
+          <div class="auto-branch win">
+            <span class="ab-tag">✓ Books</span>
+            <div class="ab-title">Consultation Booked</div>
+            <div class="ab-note">A qualified, pre-sold prospect lands on the calendar, and the closed-loop tracking ties them back to the exact ad spend.</div>
+          </div>
+          <div class="auto-branch nurture">
+            <span class="ab-tag">Not yet</span>
+            <div class="ab-title">30-Day Nurture Sequence</div>
+            <div class="ab-note">Educational videos and before-and-afters keep APRS top-of-mind for everyone who didn't book on the first call.</div>
+            <div class="auto-loop">↺ Re-enters the booking flow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ PANEL 5: ECONOMICS ════════ -->
+<div id="panel-economics" class="panel">
+  <section class="econ-section" style="padding-top: 6rem;">
+    <div class="section-label">Investment, Tracking &amp; Onboarding</div>
+    <h2 class="section-title">The <em>economics</em> of the engine</h2>
+    <p class="section-lead">Premium positioning means we win on quality, not volume. Because the average ticket is so high, the model only needs a modest close rate to be dramatically profitable, and every dollar is tracked from ad click to package sold.</p>
+
+    <div class="econ-metrics">
+      <div class="econ-metric">
+        <div class="econ-metric-num">$2,<em>700</em></div>
+        <div class="econ-metric-label">Average Ticket</div>
+        <div class="econ-metric-sub">Series of three. Single session $1,000.</div>
+      </div>
+      <div class="econ-metric">
+        <div class="econ-metric-num">1 <em>in</em> 10</div>
+        <div class="econ-metric-label">All It Takes</div>
+        <div class="econ-metric-sub">Close just one qualified lead in ten to run profitably.</div>
+      </div>
+    </div>
+
+    <div class="scenario-panel">
+      <div class="section-label">The 1-in-10 Scenario</div>
+      <h2 class="scenario-title">What closing <em>one lead in ten</em> looks like</h2>
+      <p class="scenario-sub">Walk it through, left to right. Even at a conservative one-in-ten close rate, a single package pays for the whole batch of leads many times over. Note: lead costs shift with season, audience, and creative, so we track them live rather than promising a fixed number.</p>
+
+      <div class="scenario-flow">
+        <div class="scenario-step">
+          <div class="scenario-step-num">10</div>
+          <div class="scenario-step-label">Qualified Leads</div>
+          <div class="scenario-step-val">Segmented, pain-point matched</div>
+        </div>
+        <div class="scenario-step">
+          <div class="scenario-step-num">5 min</div>
+          <div class="scenario-step-label">Speed to Lead</div>
+          <div class="scenario-step-val">Auto SMS, then Ellen calls</div>
+        </div>
+        <div class="scenario-step highlight">
+          <div class="scenario-step-num">1</div>
+          <div class="scenario-step-label">Closes the Package</div>
+          <div class="scenario-step-val">One in ten says yes</div>
+        </div>
+        <div class="scenario-step highlight">
+          <div class="scenario-step-num">$2.7K</div>
+          <div class="scenario-step-label">Revenue In-Clinic</div>
+          <div class="scenario-step-val">From a single close</div>
+        </div>
+      </div>
+
+      <div class="scenario-outcome">
+        <div class="so-big">$2,700</div>
+        <div class="so-text">One closed package from ten leads returns <strong>$2,700 in revenue</strong>. Against a modest ad budget, that is a strongly profitable batch, and every additional close, upsell, or nurtured "yes" is pure upside on the same spend.</div>
+      </div>
+
+      <p class="scenario-note">And this is the floor, not the ceiling. It assumes only one buyer per ten leads, no single sessions, no financing conversions, and none of the nurture sequence's later "yes" answers. In practice, several of those stack on top.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════ PANEL 6: PRICING ════════ -->
+<div id="panel-pricing" class="panel">
+  <section class="pricing-hero">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">Build your <em>package</em></h2>
+    <p class="section-lead" style="margin:0 auto;">Select what you need and watch the total update live. Pick an ads engine and Ad Strategy plus CRM maintenance come free. Everything else is a la carte.</p>
+  </section>
+
+  <section class="builder">
+    <div class="builder-grid">
+      <div class="builder-options">
+
+        <div class="opt-group">
+          <div class="opt-group-head">1 · Choose your ads engine</div>
+          <label class="opt-card">
+            <input type="checkbox" data-ads data-price="2500" data-cycle="mo" data-name="Meta Ads Management" checked>
+            <span class="opt-check">&#10003;</span>
+            <span class="opt-info"><span class="opt-name">Meta Ads Management</span><span class="opt-note">Recommended, start here. Facebook + Instagram, fully managed.</span></span>
+            <span class="opt-price">$2,500<small>/ month</small></span>
+          </label>
+          <label class="opt-card">
+            <input type="checkbox" data-ads data-price="1500" data-cycle="mo" data-name="Google Lead Ads">
+            <span class="opt-check">&#10003;</span>
+            <span class="opt-info"><span class="opt-name">Google Lead Ads Management</span><span class="opt-note">Phase 2, add after the holidays when search intent climbs.</span></span>
+            <span class="opt-price">$1,500<small>/ month</small></span>
+          </label>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-group-head">2 · System foundation</div>
+          <label class="opt-card">
+            <input type="checkbox" data-price="1500" data-cycle="once" data-name="CRM Setup &amp; Configuration" checked>
+            <span class="opt-check">&#10003;</span>
+            <span class="opt-info"><span class="opt-name">CRM Setup &amp; Configuration</span><span class="opt-note">One-time GoHighLevel buildout. The foundation the whole system runs on.</span></span>
+            <span class="opt-price">$1,500<small>one-time</small></span>
+          </label>
+          <div class="opt-card included">
+            <span class="opt-check inc">&#10022;</span>
+            <span class="opt-info"><span class="opt-name">Ad Strategy</span><span class="opt-note">Auto-included when you run ads. A $1,500/mo value on its own.</span></span>
+            <span class="opt-price free" id="stratPrice">Free</span>
+          </div>
+          <div class="opt-card included">
+            <span class="opt-check inc">&#10022;</span>
+            <span class="opt-info"><span class="opt-name">CRM Maintenance &amp; Automation</span><span class="opt-note">Ongoing tuning and audits. Bundled with any active ads engagement.</span></span>
+            <span class="opt-price free" id="maintPrice">Free</span>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-group-head">3 · Content production, a la carte</div>
+          <div class="opt-card stepper-card" data-price="1200" data-name="Half-Day Video Shoot">
+            <span class="opt-check icon">&#127909;</span>
+            <span class="opt-info"><span class="opt-name">Half-Day Video Shoot</span><span class="opt-note">About 4 hrs with Julio. $1,200 / session, all campaign edits included: every idea cut down and delivered, no separate editing fee.</span></span>
+            <span class="stepper"><button class="step-btn" data-act="dec" aria-label="Remove one">&minus;</button><span class="qty">0</span><button class="step-btn" data-act="inc" aria-label="Add one">+</button></span>
+          </div>
+          <div class="opt-card stepper-card" data-price="1800" data-name="Full-Day Video Shoot">
+            <span class="opt-check icon">&#127916;</span>
+            <span class="opt-info"><span class="opt-name">Full-Day Video Shoot</span><span class="opt-note">Commercial-scale production day. $1,800 / session, all campaign edits included: every idea cut down and delivered, no separate editing fee.</span></span>
+            <span class="stepper"><button class="step-btn" data-act="dec" aria-label="Remove one">&minus;</button><span class="qty">0</span><button class="step-btn" data-act="inc" aria-label="Add one">+</button></span>
+          </div>
+          <p class="builder-hint">Every shoot day includes the full edit: all concepts cut down into finished campaign assets within the price. Recommended cadence is one shoot per quarter to keep creative fresh and beat ad fatigue.</p>
+        </div>
+
+      </div>
+
+      <aside class="builder-summary">
+        <div class="summary-head">Your Package</div>
+        <div class="summary-lines" id="summaryLines"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-total-row">
+          <span class="stl-label">Monthly</span>
+          <span class="stl-val" id="totalMonthly">$2,500<small>/mo</small></span>
+        </div>
+        <div class="summary-total-row">
+          <span class="stl-label">One-Time</span>
+          <span class="stl-val" id="totalOnce">$1,500</span>
+        </div>
+        <div class="summary-free-note" id="freeNote">&#10022; Ad Strategy + CRM maintenance included free with your ads engine.</div>
+        <a class="btn-on-dark" href="#" onclick="return false;">Approve This Package &rarr;</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCY MODEL -->
+  <section class="bill-section">
+    <div class="bill-inner">
+      <div class="section-label">How We Bill, Differently</div>
+      <h2 class="section-title">No black-box <em>flat fees</em></h2>
+      <p class="section-lead">Most agencies hide their margins in one big number. We do the opposite, so you always know what you are paying and why.</p>
+      <div class="bill-grid">
+        <div class="bill-card them">
+          <h4>The Typical Agency</h4>
+          <p>Predicts your add-on and usage costs, then wraps them into one large flat fee. That same fee quietly absorbs optimizations and new automation campaigns, so you overpay for a number no one can itemize.</p>
+        </div>
+        <div class="bill-card us">
+          <h4>The Avanti Way</h4>
+          <p>You see every usage fee, itemized and passed through at cost. Ongoing optimizations and tweaks to your live campaigns are always included. We only charge extra when we build something entirely new from scratch.</p>
+        </div>
+      </div>
+      <div class="bill-launch">
+        <div class="bl-price">$400</div>
+        <div class="bl-text">
+          <h5>Per new product launch, and only then</h5>
+          <p>Charged solely when we build a completely new campaign workflow. For example: Male Pattern is performing so well that we spin up a separate Injections campaign, or a Gyno Surgery campaign. Each brand-new workflow is a flat $400. Refining what is already running is always included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASS-THROUGH + AI -->
+  <section class="extras-section">
+    <div class="extras-grid">
+      <div class="extras-card">
+        <div class="price-eyebrow">Pass-Through, At Cost</div>
+        <h4>Miscellaneous costs, always visible</h4>
+        <p class="sub">Third-party costs are billed straight to you at cost, never marked up. Depending on the campaign, those can include:</p>
+        <div class="extras-list">
+          <div>Ad spend, your actual Meta and Google budget</div>
+          <div>GoHighLevel platform subscription</div>
+          <div>SMS, email, and phone or call usage</div>
+          <div>Domain and landing-page hosting</div>
+          <div>Stock footage, music, and licensed assets</div>
+          <div>Third-party apps, plugins, or software</div>
+          <div>Payment and financing processing fees</div>
+        </div>
+      </div>
+      <div class="extras-card ai">
+        <div class="badge">On the Roadmap</div>
+        <h4>AI Employees</h4>
+        <p class="sub">AI employee options are available: an AI receptionist, instant AI lead follow-up, and more. Our recommendation is to prove the system with a human touch first, Ellen on the phone, then layer in AI once the foundation is solid and the results are in.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="closing-inner">
+      <div class="closing-eyebrow">Next Steps</div>
+      <h2 class="closing-title">Ready to launch the <em>ecosystem?</em></h2>
+      <p class="closing-sub">Approve the strategy and we begin the build immediately: segmented ad sets, matching landing pages, and the GoHighLevel automation wired straight to Ellen. Standalone funnels live and driving traffic well before the website launches in late September.</p>
+      <div class="closing-actions">
+        <a class="btn-primary" href="#" onclick="return false;">Approve Strategy &amp; Begin Build →</a>
+        <a class="btn-secondary" href="#" onclick="switchTabByName('strategy'); return false;">Review the Plan</a>
+      </div>
+      <div class="closing-foot">Prepared for Maddie &amp; Emily · The Med Spa at APRS &nbsp;·&nbsp; by <strong>Avanti Collective</strong></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(panelId, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + panelId).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchTabByName(panelId) {
+    const idxMap = { 'strategy': 0, 'icp': 1, 'edge': 2, 'funnel': 3, 'economics': 4, 'pricing': 5 };
+    const idx = idxMap[panelId] ?? 0;
+    const btn = document.querySelectorAll('.tab-btn')[idx];
+    switchTab(panelId, btn);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── Package builder ──
+  (function(){
+    function money(n){ return '$' + n.toLocaleString('en-US'); }
+    function adsSelected(){ return [...document.querySelectorAll('input[data-ads]')].some(i => i.checked); }
+    function recalc(){
+      let monthly = 0, once = 0; const lines = [];
+      document.querySelectorAll('.opt-card input[type=checkbox]').forEach(inp => {
+        const card = inp.closest('.opt-card');
+        card.classList.toggle('selected', inp.checked);
+        if (inp.checked){
+          const p = +inp.dataset.price;
+          if (inp.dataset.cycle === 'mo') monthly += p; else once += p;
+          lines.push([inp.dataset.name, p, inp.dataset.cycle]);
+        }
+      });
+      document.querySelectorAll('.stepper-card').forEach(card => {
+        const q = +card.querySelector('.qty').textContent;
+        if (q > 0){ const p = (+card.dataset.price) * q; once += p; lines.push([card.dataset.name + ' × ' + q, p, 'once']); }
+      });
+      const ads = adsSelected();
+      const strat = document.getElementById('stratPrice');
+      const maint = document.getElementById('maintPrice');
+      if (ads){
+        lines.push(['Ad Strategy', 0, 'free']);
+        lines.push(['CRM Maintenance', 0, 'free']);
+        if (strat) strat.textContent = 'Free';
+        if (maint) maint.textContent = 'Free';
+      } else {
+        monthly += 1500;
+        lines.push(['Ad Strategy (standalone)', 1500, 'mo']);
+        lines.push(['CRM Maintenance', 0, 'free']);
+        if (strat) strat.textContent = '$1,500/mo';
+        if (maint) maint.textContent = 'Free';
+      }
+      const box = document.getElementById('summaryLines');
+      box.innerHTML = '';
+      if (!lines.length){
+        box.innerHTML = '<div class="sline"><span>Nothing selected yet</span></div>';
+      }
+      lines.forEach(([name, price, cycle]) => {
+        const div = document.createElement('div');
+        div.className = 'sline' + (cycle === 'free' ? ' free' : '');
+        const pr = cycle === 'free' ? 'Free' : (cycle === 'mo' ? money(price) + '/mo' : money(price));
+        const nameSpan = document.createElement('span'); nameSpan.textContent = name;
+        const priceSpan = document.createElement('span'); priceSpan.className = 'sl-price'; priceSpan.textContent = pr;
+        div.appendChild(nameSpan); div.appendChild(priceSpan);
+        box.appendChild(div);
+      });
+      document.getElementById('totalMonthly').innerHTML = money(monthly) + '<small>/mo</small>';
+      document.getElementById('totalOnce').textContent = money(once);
+      const fn = document.getElementById('freeNote');
+      if (fn) fn.style.display = ads ? 'block' : 'none';
+    }
+    document.querySelectorAll('.opt-card input[type=checkbox]').forEach(i => i.addEventListener('change', recalc));
+    document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => {
+      const q = b.closest('.stepper').querySelector('.qty');
+      let v = +q.textContent; v += (b.dataset.act === 'inc' ? 1 : -1); if (v < 0) v = 0;
+      q.textContent = v; recalc();
+    }));
+    recalc();
+  })();
+</script>
+
+</body>
+</html>
